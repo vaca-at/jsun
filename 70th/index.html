@@ -167,6 +167,13 @@ details.acc[open] summary{margin-bottom:6px}
 .acard{background:var(--card);border-radius:6px;padding:18px 16px;margin-bottom:12px}
 .acard h2{font-size:15px;margin-bottom:12px;font-weight:500}
 .acard h2 small{font-weight:300;color:var(--sub);font-size:12.5px;margin-left:4px}
+.vis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.vis div{background:var(--bg,#F3EEE6);border-radius:6px;padding:8px 2px}
+.vis b{display:block;font-size:19px;font-weight:500;color:var(--sage-d)}
+.vis small{font-size:11.5px;color:var(--sub)}
+.vbars{display:flex;align-items:flex-end;gap:3px;height:44px;margin-top:10px}
+.vbars i{flex:1;background:var(--sage);border-radius:2px 2px 0 0;min-height:2px;opacity:.85}
+.vnote{font-size:11.5px;color:var(--sub);margin-top:6px}
 .fld{display:block;margin-bottom:14px}
 .fld:last-child{margin-bottom:0}
 .fld span{display:block;font-size:12.5px;color:var(--sub);margin-bottom:4px;line-height:1.55;font-weight:300}
@@ -607,6 +614,7 @@ function renderAdmin(){
   AW.innerHTML = `
     <div class="ahead"><h1>초대장 고치기</h1><button class="abtn" data-a="logout" style="min-height:34px;font-size:12.5px">로그아웃</button></div>
     ${dirty ? '<div class="dirty">● 아직 저장하지 않은 내용이 있어요</div>' : ''}
+    <div class="acard"><h2>방문 수 <small>초대장을 연 횟수 · 관리자 화면은 안 세요</small></h2><div id="aVisit">${visitHTML()}</div></div>
     <div class="acard">
       <h2>가족 사진첩 <small>${A.length}장 · ★ 누르면 표지 사진</small></h2>
       <label class="up"><input type="file" accept="image/*,.heic,.heif" multiple data-up="album">
@@ -624,6 +632,33 @@ function renderAdmin(){
     </div>
     ${FIELDS.map(([h, fs]) => `<div class="acard"><h2>${h}</h2>${fs.every(f => f[2] === 'date' || f[2] === 'time') ? `<div class="two">${fs.map(fld).join('')}</div>` : fs.map(fld).join('')}</div>`).join('')}
     <div class="abtns" style="margin-bottom:20px"><button class="abtn" data-a="close">← 초대장으로 돌아가기</button></div>`;
+}
+/* 📊 방문 수 (2026-12-04): 초대장 첫 화면의 moontr.site/visit.js?app=70th 가 센 숫자를 읽어요 (moon-d528d site_counts, 누구나 읽기 가능한 숫자만)
+   하루 숫자는 "70th__d날짜", 누적은 "70th__total" */
+let VIS = null, visBusy = false;
+const vday = t => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+async function loadVisits(){
+  if (visBusy) return; visBusy = true;
+  const keys = Array.from({ length: 14 }, (_, i) => vday(new Date(Date.now() - (13 - i) * 864e5)));
+  const base = 'projects/moon-d528d/databases/(default)/documents/site_counts/';
+  try {
+    const r = await fetch('https://firestore.googleapis.com/v1/projects/moon-d528d/databases/(default)/documents:batchGet', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ documents: [base + '70th__total', ...keys.map(k => base + '70th__d' + k)] }) });
+    if (!r.ok) throw new Error('서버 ' + r.status);
+    const got = {}; (await r.json()).forEach(x => { if (x.found) got[x.found.name.split('/').pop()] = +(x.found.fields?.n?.integerValue || 0); });
+    VIS = { total: got['70th__total'] || 0, days: keys.map(k => [k, got['70th__d' + k] || 0]) };
+  } catch (e) { VIS = { error: e.message || String(e) }; }
+  visBusy = false;
+  const box = document.getElementById('aVisit'); if (box) box.innerHTML = visitHTML();
+}
+function visitHTML(){
+  if (!VIS) { loadVisits(); return '<p class="vnote">불러오는 중이에요…</p>'; }
+  if (VIS.error) return `<p class="vnote">방문 수를 읽지 못했어요 (${esc(VIS.error)})</p>`;
+  const d = VIS.days, n = i => d[d.length - 1 - i][1], w7 = d.slice(-7).reduce((s, x) => s + x[1], 0), mx = Math.max(1, ...d.map(x => x[1]));
+  return `<div class="vis"><div><b>${n(0)}</b><small>오늘</small></div><div><b>${n(1)}</b><small>어제</small></div><div><b>${w7}</b><small>최근 7일</small></div><div><b>${VIS.total.toLocaleString()}</b><small>누적</small></div></div>
+    <div class="vbars">${d.map(([k, v]) => `<i style="height:${Math.round(v / mx * 100)}%" title="${k.slice(5).replace('-', '/')} · ${v}회"></i>`).join('')}</div>
+    <p class="vnote">막대 = 최근 14일 하루 방문 · 같은 사람이 30분 넘게 쉬었다 다시 열면 한 번 더 세요</p>`;
 }
 function fld([k, label, type]){
   const v = esc(D[k] || '');
