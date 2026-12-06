@@ -176,6 +176,10 @@ details.acc[open] summary{margin-bottom:6px}
 .vnote{font-size:11.5px;color:var(--sub);margin-top:6px}
 .fld{display:block;margin-bottom:14px}
 .fld:last-child{margin-bottom:0}
+.accrow{display:grid;grid-template-columns:1.3fr .8fr;gap:6px;padding:10px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:#fafaf7}
+.accrow input{width:100%;font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px 10px;background:#fff;-webkit-appearance:none;appearance:none}
+.accrow input[data-ac="2"]{grid-column:1}.accdel{grid-column:1/-1;justify-self:end;border:0;background:none;color:var(--sub);font:inherit;font-size:12.5px;cursor:pointer;padding:2px 4px}
+.accadd{width:100%;border:1px dashed var(--line);background:none;border-radius:8px;padding:10px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
 .fld span{display:block;font-size:12.5px;color:var(--sub);margin-bottom:4px;line-height:1.55;font-weight:300}
 .fld input,.fld textarea{width:100%;font:inherit;font-size:16px;font-weight:400;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:#fff;-webkit-appearance:none;appearance:none}
 .fld input[type=date],.fld input[type=time]{min-height:46px}
@@ -287,7 +291,7 @@ const FIELDS = [
     ['tel', '장소 전화번호'],
     ['traffic', '오시는 길 안내 — 한 줄에 하나씩. \'주차: 건물 지하 2시간 무료\'처럼 앞에 이름을 붙이면 따로 보여요', 'area']]],
   ['연락하기', [['contacts', '한 줄에 한 사람: 이름 | 전화번호\n(예: 아들 김철수 | 010-1234-5678) — 비우면 안 보여요', 'area']]],
-  ['마음 전하실 곳', [['accounts', '한 줄에 하나: 누구 | 은행 계좌번호 | 예금주\n(예: 아들 김철수 | 국민 123-45-6789 | 김철수) — 비우면 안 보여요', 'area']]]
+  ['마음 전하실 곳', [['accounts', '계좌번호 — 한 사람에 한 줄 (비우면 초대장에 안 보여요)', 'acc']]]
 ];
 
 /* ============================================================
@@ -660,8 +664,22 @@ function visitHTML(){
     <div class="vbars">${d.map(([k, v]) => `<i style="height:${Math.round(v / mx * 100)}%" title="${k.slice(5).replace('-', '/')} · ${v}회"></i>`).join('')}</div>
     <p class="vnote">막대 = 최근 14일 하루 방문 · 같은 사람이 30분 넘게 쉬었다 다시 열면 한 번 더 세요</p>`;
 }
+/* 🏦 계좌번호 칸 (2026-12-06 가족 부탁): 누구 · 은행 · 계좌번호 · 예금주를 따로 적고, 저장은 예전처럼 '누구 | 은행 계좌번호 | 예금주' 한 줄로 */
+const accRows = () => lines(D.accounts).map(l => { const [n = '', a = '', h = ''] = l.split('|').map(x => x.trim()); const i = a.indexOf(' '); return [n, i > 0 ? a.slice(0, i) : '', i > 0 ? a.slice(i + 1) : a, h]; });
+const accRowHTML = (r = ['', '', '', '']) => `<div class="accrow">
+  <input data-ac="0" placeholder="누구 (예: 아들 김철수)" value="${esc(r[0])}"><input data-ac="1" placeholder="은행 (예: 국민)" value="${esc(r[1])}">
+  <input data-ac="2" placeholder="계좌번호" inputmode="numeric" value="${esc(r[2])}"><input data-ac="3" placeholder="예금주" value="${esc(r[3])}">
+  <button type="button" class="accdel" data-accdel aria-label="이 계좌 지우기">지우기</button></div>`;
+function accSync(){
+  const box = AW.querySelector('.accbox'); if (!box) return;
+  const v = [...box.querySelectorAll('.accrow')].map(r => [...r.querySelectorAll('[data-ac]')].map(x => x.value.replace(/\|/g, ' ').trim()))
+    .filter(([n, b, a]) => n || b || a).map(([n, b, a, h]) => `${n} | ${[b, a].filter(Boolean).join(' ')} | ${h}`).join('\n');
+  const hid = box.querySelector('[data-k="accounts"]'); hid.value = v; hid.dispatchEvent(new Event('input', { bubbles: true }));
+}
 function fld([k, label, type]){
   const v = esc(D[k] || '');
+  if (type === 'acc') { const rs = accRows(); return `<div class="fld accbox"><span>${esc(label)}</span>${(rs.length ? rs : [undefined]).map(accRowHTML).join('')}
+    <button type="button" class="accadd" data-accadd>+ 한 사람 더</button><textarea data-k="${k}" hidden>${v}</textarea></div>`; }
   if (type === 'area' || type === 'area2') return `<label class="fld"><span>${nl(label)}</span><textarea data-k="${k}" rows="${k === 'greet' ? 12 : type === 'area2' ? 2 : 4}"${type === 'area2' ? ' style="min-height:0"' : ''}>${v}</textarea></label>`;
   return `<label class="fld"><span>${esc(label)}</span><input data-k="${k}" type="${type || 'text'}" value="${v}"></label>`;
 }
@@ -867,6 +885,11 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && CR.p) closeCrop(); 
 
 $('#adm').addEventListener('change', e => {
   const up = e.target.closest('[data-up]'); if (up) { if (up.files.length) upload(up.files, up.dataset.up); up.value = ''; }
+});
+$('#adm').addEventListener('input', e => { if (e.target.matches('[data-ac]')) accSync(); });
+$('#adm').addEventListener('click', e => {
+  if (e.target.closest('[data-accadd]')) { e.target.closest('[data-accadd]').insertAdjacentHTML('beforebegin', accRowHTML()); AW.querySelector('.accbox .accrow:last-of-type [data-ac]')?.focus(); }
+  const del = e.target.closest('[data-accdel]'); if (del) { const box = del.closest('.accbox'); del.closest('.accrow').remove(); if (!box.querySelector('.accrow')) box.querySelector('[data-accadd]').insertAdjacentHTML('beforebegin', accRowHTML()); accSync(); }
 });
 $('#adm').addEventListener('input', e => {
   if (!e.target.matches('[data-k]') || dirty) return;
