@@ -491,6 +491,7 @@ function drawFlowers(){
 function render(){
   const w = when(), cv = coverPhoto(), A = gallery(), mp = mapPhoto();
   const q = encodeURIComponent(D.addr || D.place || '');
+  const qp = encodeURIComponent(D.place || D.addr || '');   // 2026-12-06 문쌤: 네이버 · 카카오 지도는 장소 이름(예: 다이닝원 청량리점)으로 찾기
   const contacts = lines(D.contacts).map(l => l.split('|').map(x => x.trim()));
   ACC = lines(D.accounts).map(l => l.split('|').map(x => x.trim()));
   const ways = lines(D.traffic).map(l => { const m = l.match(/^([^:：]{1,12})[:：]\s*(.+)$/); return m ? `<div><b>${esc(m[1])}</b>${esc(m[2])}</div>` : `<div>${esc(l)}</div>`; }).join('');
@@ -541,8 +542,8 @@ function render(){
     ${D.tel ? `<a class="tel fade" href="tel:${esc(D.tel.replace(/[^\d+]/g, ''))}">${esc(D.tel)}</a>` : ''}
     <div class="map fade">${gPlace() || D.addr || D.place ? `<iframe loading="lazy" title="구글 지도" src="https://maps.google.com/maps?q=${encodeURIComponent(gPlace() || D.addr || D.place)}&hl=ko&z=16&output=embed"></iframe>` : '<div class="no">주소를 넣으면 구글 지도가 나와요</div>'}</div>
     ${q ? `<div class="lk fade">
-      <a href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener">네이버 지도</a>
-      <a href="https://map.kakao.com/link/search/${q}" target="_blank" rel="noopener">카카오맵</a>
+      <a href="https://map.naver.com/p/search/${qp}" target="_blank" rel="noopener">네이버 지도</a>
+      <a href="https://map.kakao.com/link/search/${qp}" target="_blank" rel="noopener">카카오맵</a>
       <a href="${esc(gLink() || 'https://www.google.com/maps/search/?api=1&query=' + q)}" target="_blank" rel="noopener">구글 지도</a>
       <button data-a="copyAddr">주소 복사</button>
     </div>` : ''}
