@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#F1EEE9">
+<meta name="theme-color" content="#FBF6E4">
 <title>칠순 잔치에 초대합니다</title>
 <meta name="description" content="늘 한결같은 사랑으로 저희를 키워 주신 부모님의 칠순, 귀한 걸음으로 함께해 주세요.">
 <meta property="og:title" content="칠순 잔치에 초대합니다">
@@ -29,6 +29,10 @@
   - 보는 분은 로그인 없이 봐요 (카카오톡 안에서 열어도 돼요)
 -->
 <style>
+/* 글꼴 (2026-12-06 문쌤 고름, 눈누 상업용 무료): 표지 붓글씨 = 가평 한석봉 큰붓, 손글씨 줄 = 학교안심 붓펜, 본문 = 경기천년바탕 */
+@font-face{font-family:'GapyeongHanseokbong';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2312-1@1.1/GapyeongHanseokbong-Bold.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'HakgyoansimButpen';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2307-2@1.0/HakgyoansimButpenB.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'GyeonggiBatang';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2410-3@1.0/Batang_Regular.woff') format('woff');font-display:swap}
 :root{
   --bg:#F1EEE9; --card:#FBFAF7; --ink:#3E3A35; --sub:#7A746B; --mute:#A8A196; --line:#E4E0D8;
   --sage:#8E9A83; --sage-d:#6F7B66; --dark:#3E3A35;
@@ -109,7 +113,7 @@ h3{font-size:12px;font-weight:400;letter-spacing:.26em;color:#9A948B;margin:12px
 .map.img{height:auto}
 .map.img button{display:block;width:100%}
 .map .no{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:13px}
-.lk{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:10px -8px 0}
+.lk{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px -8px 0}
 .lk a,.lk button{font-size:12.5px;padding:12px 0;background:var(--bg);border-radius:4px;font-weight:400;text-align:center}
 .ways{margin-top:26px;text-align:left;border-top:1px solid var(--line)}
 .ways div{padding:14px 2px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink)}
@@ -157,6 +161,44 @@ details.acc[open] summary{margin-bottom:6px}
 .lb-arrows{position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:14px}
 .lb-arrows button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);color:#fff;display:flex;align-items:center;justify-content:center}
 .lb-arrows svg{width:18px;height:18px}
+
+/* 🌸 2026-12-06 디자인 '고희연 꽃' (문쌤 고름, 초대장시안4 · 1번 글꼴 · 본문 1번): 크림색 종이 · 산호빛 수채 꽃 · 큰 붓글씨 */
+:root{--bg:#FBF6E4;--card:#FBF6E4;--ink:#4A3426;--sub:#7E6A58;--mute:#A8957E;--line:#EADFC3;--sage:#E9846A;--sage-d:#C9634A;--dark:#4A3426;
+  --brush:'GapyeongHanseokbong','Noto Sans KR',serif;--pen:'HakgyoansimButpen','Noto Sans KR',sans-serif;--body:'GyeonggiBatang','Noto Serif KR',serif}
+body{background:#EFE7D2;font-family:var(--body);font-weight:400;color:var(--ink)}
+#inv{background:var(--bg)}
+.cover.paper{background:var(--bg);color:var(--ink);height:100vh;height:100svh;min-height:600px;max-height:860px}
+.cover.paper svg.fl{position:absolute;pointer-events:none}
+.cover.paper .date{position:absolute;left:24px;top:calc(26px + env(safe-area-inset-top))}
+.cover.paper .mid{position:absolute;left:0;right:0;top:27%;text-align:center;padding:0 20px}
+.cover.paper .en2{font-family:var(--en);font-size:18px;color:#A0896C;letter-spacing:.03em;line-height:1.3}
+.cover.paper .wish{font-family:var(--pen);font-size:18px;line-height:1.6;margin-top:12px}
+.cover.paper .big{font-family:var(--brush);font-size:min(25vw,104px);line-height:1.05;margin-top:14px;color:#4A2C1F;position:relative;display:inline-block}
+.cover.paper .big svg{position:absolute;right:-30px;top:2px;width:26px;height:26px}
+.cover.paper .who2{font-family:var(--pen);font-size:20px;line-height:1.6;margin-top:26px}
+.cover.paper .who2 u{text-decoration:none;border-bottom:1px solid var(--ink);padding:0 6px}
+.cover.paper .info{position:absolute;right:24px;left:110px;bottom:calc(46px + env(safe-area-inset-bottom));text-align:left;word-break:keep-all;font-size:15px;line-height:1.75}
+.cover.paper .hint{background:rgba(74,52,38,.25)}.cover.paper .hint::after{background:var(--ink)}
+.sec{padding:0 16px}
+.sec.first{padding-top:20px}
+.card{background:transparent;border-top:1px solid var(--line);border-radius:0;padding:44px 14px}
+.sec.first .card{border-top:0}
+.en{display:none}
+h3{font-family:var(--brush);font-size:31px;letter-spacing:0;color:#4A2C1F;margin:0 0 20px;padding:0;font-weight:400;line-height:1.2}
+.msg{font-size:16px;line-height:2.05}
+.sig{font-size:15px}
+.dl{font-size:19px}.dl2{font-size:15px}
+.cal{font-size:15px}.cal .su{color:#D0684F}
+.cnt div{background:#F5ECD3}.cnt small{color:#A0896C}
+.dd,.ad,.gnote,.tel{font-size:14px}
+.pl{font-size:18px;font-weight:400}
+.row .nm{font-size:16px}.row .nm small{font-size:14px;font-weight:400}
+.ic{background:#F5ECD3}.ic.cp{background:var(--sage);color:#fff;font-family:var(--sans);font-weight:500}
+details.acc summary{background:#F5ECD3;font-size:15px}
+.lk a,.lk button{background:#F5ECD3;font-family:var(--sans);font-size:13px}
+.end .bt{font-family:var(--sans)}
+.end p{font-size:14px;color:var(--sub)}
+#adm,.toast,#lb{font-family:var(--sans)}
 
 /* 🔐 관리자 화면 */
 #adm{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;font-weight:400}
@@ -271,12 +313,17 @@ const DEF = {
   contacts: '',
   accounts: '',
   cover: '',
+  big: '고희연',
+  gmap: 'https://www.google.com/maps/place/%EB%8B%A4%EC%9D%B4%EB%8B%9D%EC%9B%90+%EC%B2%AD%EB%9F%89%EB%A6%AC%EC%A0%90/data=!3m1!4b1!4m4!3m3!1s0x357cbb0051b2db9b:0xa7f3de247031e2c1!16s%2Fg%2F11w3233h6b!20s8Q99H2GV%2BX85?hl=ko',
+  wish: '우리 사랑하는 아버지\n앞으로 건강하게 꽃길만 걸으세요',
   photos: []
 };
 /* 관리자 화면에 나오는 칸 — [이름, 설명, 모양] */
 const FIELDS = [
   ['첫 화면', [
-    ['script', '표지 사진 위 영어 글귀 (줄을 바꾸면 두 줄 · 예: Seventy years of love · Happy 70th)', 'area2'],
+    ['big', '표지 가운데 큰 붓글씨 (예: 고희연 · 칠순 · 축 칠순) — 비우면 고희연'],
+    ['wish', '표지 손글씨 한 줄 (줄을 바꾸면 두 줄)', 'area2'],
+    ['script', '표지 위 작은 영어 글귀 (예: 70th Birthday Party)', 'area2'],
     ['whoSub', '주인공 앞에 붙는 말 (예: 아버지 · 어머니 · 부모님)'],
     ['who', '주인공 이름'],
     ['kind', '잔치 이름 (예: 칠순 · 고희연) — 표지에 \'아버지 ○○○ 칠순\'처럼 붙어요'],
@@ -289,6 +336,7 @@ const FIELDS = [
     ['hall', '층 · 방 (예: 2층 연회장)'],
     ['addr', '주소 — 지도가 이 주소로 나와요 (예: 서울 강남구 테헤란로 123)'],
     ['tel', '장소 전화번호'],
+    ['gmap', '구글 지도 링크 — 구글 지도에서 장소를 찾아 [공유] → 링크 복사해 붙여 넣어요. 지도와 [구글 지도] 단추가 이 장소로 열려요'],
     ['traffic', '오시는 길 안내 — 한 줄에 하나씩. \'주차: 건물 지하 2시간 무료\'처럼 앞에 이름을 붙이면 따로 보여요', 'area']]],
   ['연락하기', [['contacts', '한 줄에 한 사람: 이름 | 전화번호\n(예: 아들 김철수 | 010-1234-5678) — 비우면 안 보여요', 'area']]],
   ['마음 전하실 곳', [['accounts', '계좌번호 — 한 사람에 한 줄 (비우면 초대장에 안 보여요)', 'acc']]]
@@ -358,6 +406,37 @@ setInterval(tick, 30000);
    💌 초대장 그리기
    ============================================================ */
 let ACC = [];
+/* 🗺 구글 지도 (2026-12-06 문쌤): 관리자에 붙인 구글 지도 링크가 있으면 그 장소 이름으로 지도를 띄우고, 단추는 그 링크를 열어요 */
+const gPlace = () => { const m = String(D.gmap || '').match(/\/maps\/place\/([^/?]+)/); try { return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : ''; } catch (e) { return ''; } };
+const gLink = () => /^https:\/\/(www\.google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps|maps\.google\.)/.test(D.gmap || '') ? D.gmap : '';
+/* 을 · 를: 마지막 글자에 받침이 있으면 '을' */
+const josa = w => { const c = String(w).trim().slice(-1).charCodeAt(0); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 ? '을' : '를'; };
+/* 🌸 표지 모서리 산호빛 수채 꽃 · 풀잎 · 안개꽃 (같은 씨앗이면 늘 같은 모양) */
+function drawFlowers(){
+  const NS = 'http://www.w3.org/2000/svg';
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const el = (p, tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  const leaf = (g, x, y, ang, len, w, fill) => { const ex = x + Math.cos(ang) * len, ey = y + Math.sin(ang) * len, nx = -Math.sin(ang) * w, ny = Math.cos(ang) * w;
+    el(g, 'path', { d: `M${x} ${y} Q${(x + ex) / 2 + nx} ${(y + ey) / 2 + ny} ${ex} ${ey} Q${(x + ex) / 2 - nx} ${(y + ey) / 2 - ny} ${x} ${y}`, fill, opacity: .85 }); };
+  const flower = (g, x, y, r, grad) => { const f = el(g, 'g', { transform: `rotate(${rnd() * 60} ${x} ${y})` }), n = 5 + Math.floor(rnd() * 2);
+    for (let i = 0; i < n; i++) { const a = i / n * 6.283, cx = x + Math.cos(a) * r * .5, cy = y + Math.sin(a) * r * .5; el(f, 'ellipse', { cx, cy, rx: r * .56, ry: r * .44, transform: `rotate(${a * 57.3} ${cx} ${cy})`, fill: `url(#${grad})`, opacity: .9 }); }
+    el(f, 'circle', { cx: x, cy: y, r: r * .2, fill: '#b0442b', opacity: .8 });
+    for (let i = 0; i < 7; i++) { const a = rnd() * 6.28; el(f, 'circle', { cx: x + Math.cos(a) * r * .3, cy: y + Math.sin(a) * r * .3, r: 1.2, fill: '#f2c35b' }); } };
+  const babys = (g, x, y) => { for (let i = 0; i < 9; i++) { const a = rnd() * 6.28, d = rnd() * 16; el(g, 'circle', { cx: x + Math.cos(a) * d, cy: y + Math.sin(a) * d, r: 2 + rnd() * 1.5, fill: '#fffdf6', stroke: '#e9dcc0', 'stroke-width': .6 }); } };
+  document.querySelectorAll('.cover.paper svg[data-fl]').forEach(svg => {
+    const tr = svg.dataset.fl === 'tr', ox = tr ? 205 : -5, oy = tr ? -5 : 295, dirA = tr ? 1.95 : -1.2, n = tr ? 14 : 13; seed = tr ? 13 : 29;
+    const defs = el(svg, 'defs', {});
+    defs.innerHTML = '<filter id="wc" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="6"/><feGaussianBlur stdDeviation="0.5"/></filter>'
+      + '<radialGradient id="co" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#d9603f"/><stop offset=".45" stop-color="#ef9a7c"/><stop offset="1" stop-color="#f7c7b2"/></radialGradient>'
+      + '<radialGradient id="co2" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#e48466"/><stop offset=".55" stop-color="#f5b8a0"/><stop offset="1" stop-color="#fbe0d2"/></radialGradient>'
+      + '<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fa77d"/><stop offset="1" stop-color="#4f7a57"/></linearGradient>'
+      + '<linearGradient id="lf2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9c4a2"/><stop offset="1" stop-color="#6f9672"/></linearGradient>';
+    const g = el(svg, 'g', { filter: 'url(#wc)' });
+    for (let i = 0; i < n * 2.2; i++) { const a = dirA + (rnd() - .5) * 1.1, d = 20 + rnd() * 210; leaf(g, ox + Math.cos(a) * d * .75, oy + Math.sin(a) * d * .75, a + (rnd() - .5) * 1.6, 32 + rnd() * 30, 10 + rnd() * 6, rnd() < .5 ? 'url(#lf)' : 'url(#lf2)'); }
+    for (let i = 0; i < 6; i++) { const a = dirA + (rnd() - .5) * 1.1, d = 40 + rnd() * 170; babys(g, ox + Math.cos(a) * d, oy + Math.sin(a) * d); }
+    for (let i = 0; i < n; i++) { const a = dirA + (rnd() - .5) * 1.1, d = 14 + rnd() * 150; flower(g, ox + Math.cos(a) * d, oy + Math.sin(a) * d, 24 + rnd() * 16 - d * .05, rnd() < .55 ? 'co' : 'co2'); }
+  });
+}
 function render(){
   const w = when(), cv = coverPhoto(), A = album(), mp = mapPhoto();
   const q = encodeURIComponent(D.addr || D.place || '');
@@ -367,14 +446,17 @@ function render(){
   const SHOW = 9, more = A.length - SHOW;
 
   $('#inv').innerHTML = `
-  <section class="cover">
-    ${cv ? `<div class="ph"><img src="${fullURL(cv)}" alt="표지 사진"></div><button class="open" data-open-cover aria-label="표지 사진 크게 보기"></button>` : ''}
-    <div class="tx">
-      <div class="sc">${nl(D.script)}</div>
-      <div class="who">${esc([D.whoSub, D.who, D.kind].filter(Boolean).join(' '))}</div>
-      <div class="ln"></div>
-      ${w ? `<div class="d"><b>${w.y}. ${w.m}. ${w.d} ${WE[w.dt.getDay()]}</b> ${timeKo(w.hh, w.mm)}<br>${esc(D.place)}</div>` : ''}
+  <section class="cover paper">
+    <svg class="fl" data-fl="tr" style="right:0;top:0" width="230" height="320" viewBox="0 0 210 300" aria-hidden="true"></svg>
+    <svg class="fl" data-fl="bl" style="left:0;bottom:0" width="210" height="320" viewBox="0 0 190 290" aria-hidden="true"></svg>
+    ${w ? `<svg class="date" width="120" height="100" viewBox="0 0 120 100" aria-label="${w.m}월 ${w.d}일"><g font-family="Cormorant Garamond, serif" font-size="42" fill="#9A8670"><text x="4" y="42">${String(w.m).padStart(2, '0')}</text><text x="52" y="88">${String(w.d).padStart(2, '0')}</text></g><path d="M38 92 L84 8" stroke="#9A8670" stroke-width="1.2"/></svg>` : ''}
+    <div class="mid">
+      ${D.script ? `<div class="en2">${nl(D.script)}</div>` : ''}
+      ${D.wish ? `<div class="wish">${nl(D.wish)}</div>` : ''}
+      <div class="big">${esc(D.big || '고희연')}<svg viewBox="0 0 30 30" aria-hidden="true"><g fill="none" stroke="#4A2C1F" stroke-width="1.6"><circle cx="15" cy="9" r="5"/><circle cx="9" cy="17" r="5"/><circle cx="21" cy="17" r="5"/><circle cx="15" cy="15" r="2" fill="#4A2C1F"/></g></svg></div>
+      <div class="who2">${D.whoSub ? esc(D.whoSub) + ' ' : ''}<u>${esc(D.who)}</u> 님의 ${esc(D.kind || '칠순')}${josa(D.kind || '칠순')}<br>축하드립니다.</div>
     </div>
+    ${w ? `<div class="info">일시 : ${w.m}월 ${w.d}일 (${WK[w.dt.getDay()]}) ${timeKo(w.hh, w.mm)}<br>장소 : ${esc(D.place)}${D.hall ? ' ' + esc(D.hall) : ''}</div>` : ''}
     <span class="hint"></span>
   </section>
 
@@ -406,13 +488,12 @@ function render(){
     <div class="pl fade">${esc(D.place)}${D.hall ? ' ' + esc(D.hall) : ''}</div>
     ${D.addr ? `<div class="ad fade">${esc(D.addr)}</div>` : ''}
     ${D.tel ? `<a class="tel fade" href="tel:${esc(D.tel.replace(/[^\d+]/g, ''))}">${esc(D.tel)}</a>` : ''}
-    <div class="map fade${mp ? ' img' : ''}">${mp
-      ? `<button data-open-map aria-label="약도 크게 보기"><img src="${fullURL(mp)}" alt="약도"></button>`
-      : D.addr ? `<iframe loading="lazy" title="지도" src="https://maps.google.com/maps?q=${encodeURIComponent(D.addr)}&hl=ko&z=16&output=embed"></iframe>`
-          : '<div class="no">주소를 넣으면 지도가 나와요</div>'}</div>
+    <div class="map fade">${gPlace() || D.addr || D.place ? `<iframe loading="lazy" title="구글 지도" src="https://maps.google.com/maps?q=${encodeURIComponent(gPlace() || D.addr || D.place)}&hl=ko&z=16&output=embed"></iframe>` : '<div class="no">주소를 넣으면 구글 지도가 나와요</div>'}</div>
+    ${mp ? `<div class="map img fade" style="margin-top:8px"><button data-open-map aria-label="약도 크게 보기"><img src="${fullURL(mp)}" alt="약도"></button></div>` : ''}
     ${q ? `<div class="lk fade">
       <a href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener">네이버 지도</a>
       <a href="https://map.kakao.com/link/search/${q}" target="_blank" rel="noopener">카카오맵</a>
+      <a href="${esc(gLink() || 'https://www.google.com/maps/search/?api=1&query=' + q)}" target="_blank" rel="noopener">구글 지도</a>
       <button data-a="copyAddr">주소 복사</button>
     </div>` : ''}
     ${ways ? `<div class="ways fade">${ways}</div>` : ''}
@@ -444,7 +525,7 @@ function render(){
     </div></details>
     <a class="lock" href="/70th/admin" aria-label="관리">${SVG.lock}</a>
   </footer>`;
-  tick();
+  tick(); drawFlowers();
   setupFade();
 }
 let fadeObs = null;
