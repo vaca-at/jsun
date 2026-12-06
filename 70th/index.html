@@ -128,6 +128,12 @@ h3{font-size:12px;font-weight:400;letter-spacing:.26em;color:#9A948B;margin:12px
 .ic{width:38px;height:38px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:var(--ink)}
 .ic svg{width:16px;height:16px}
 .ic.cp{width:auto;border-radius:4px;padding:0 14px;font-size:12px;font-weight:400}
+/* 계좌 복사 (2026-12-06): 겹친 네모 아이콘 단추, 누르면 잠깐 ✓ */
+.ic.cp2{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line);color:var(--ink);transition:background .2s,color .2s,border-color .2s,transform .15s}
+.ic.cp2:active{transform:scale(.92)}
+.ic.cp2 svg{width:19px;height:19px}.ic.cp2 .i-ok{display:none}
+.ic.cp2.done{background:var(--sage);border-color:var(--sage);color:#fff}.ic.cp2.done .i-cp{display:none}.ic.cp2.done .i-ok{display:block}
+.rows.acc{margin-top:6px}.rows.acc .row{padding:14px 2px}
 details.acc summary{list-style:none;cursor:pointer;padding:13px;background:var(--bg);border-radius:4px;font-size:13.5px;font-weight:400;display:flex;align-items:center;justify-content:center;gap:6px}
 details.acc summary::-webkit-details-marker{display:none}
 details.acc summary svg{width:14px;height:14px;transition:transform .3s}
@@ -410,6 +416,8 @@ const SVG = {
   share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg>',
   link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
   down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  copy: '<svg class="i-cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>',
+  ok: '<svg class="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
 };
 
@@ -499,7 +507,7 @@ function render(){
       <div class="big">${esc(D.big || '고희연')}<svg viewBox="0 0 30 30" aria-hidden="true"><g fill="none" stroke="#4A2C1F" stroke-width="1.6"><circle cx="15" cy="9" r="5"/><circle cx="9" cy="17" r="5"/><circle cx="21" cy="17" r="5"/><circle cx="15" cy="15" r="2" fill="#4A2C1F"/></g></svg></div>
       <div class="who2">${D.whoSub ? esc(D.whoSub) + ' ' : ''}<u>${esc(D.who)}</u> 님의 ${esc(D.kind || '칠순')}${josa(D.kind || '칠순')}<br>축하드립니다.</div>
     </div>
-    ${w ? `<div class="info">일시 : ${w.m}월 ${w.d}일 (${WK[w.dt.getDay()]}) ${timeKo(w.hh, w.mm)}<br>장소 : ${esc(D.place)}${D.hall ? ' ' + esc(D.hall) : ''}</div>` : ''}
+    ${w ? `<div class="info">일시 : ${w.y}년 ${w.m}월 ${w.d}일 (${WK[w.dt.getDay()]}) ${timeKo(w.hh, w.mm)}<br>장소 : ${esc(D.place)}${D.hall ? ' ' + esc(D.hall) : ''}</div>` : ''}
     <span class="hint"></span>
   </section>
 
@@ -532,7 +540,6 @@ function render(){
     ${D.addr ? `<div class="ad fade">${esc(D.addr)}</div>` : ''}
     ${D.tel ? `<a class="tel fade" href="tel:${esc(D.tel.replace(/[^\d+]/g, ''))}">${esc(D.tel)}</a>` : ''}
     <div class="map fade">${gPlace() || D.addr || D.place ? `<iframe loading="lazy" title="구글 지도" src="https://maps.google.com/maps?q=${encodeURIComponent(gPlace() || D.addr || D.place)}&hl=ko&z=16&output=embed"></iframe>` : '<div class="no">주소를 넣으면 구글 지도가 나와요</div>'}</div>
-    ${mp ? `<div class="map img fade" style="margin-top:8px"><button data-open-map aria-label="약도 크게 보기"><img src="${fullURL(mp)}" alt="약도"></button></div>` : ''}
     ${q ? `<div class="lk fade">
       <a href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener">네이버 지도</a>
       <a href="https://map.kakao.com/link/search/${q}" target="_blank" rel="noopener">카카오맵</a>
@@ -550,9 +557,7 @@ function render(){
 
   ${ACC.length ? `<section class="sec"><div class="card">
     <div class="en fade">With heart</div><h3 class="fade">마음 전하실 곳</h3>
-    <details class="acc fade"><summary>계좌번호 보기 ${SVG.down}</summary>
-      <div class="rows">${ACC.map(([n, a, h], i) => `<div class="row"><div class="nm">${esc(n)}${a ? `<small>${esc(a)}${h ? ' · ' + esc(h) : ''}</small>` : ''}</div>${a ? `<button class="ic cp" data-copy="${i}">복사</button>` : ''}</div>`).join('')}</div>
-    </details>
+    <div class="rows acc fade">${ACC.map(([n, a, h], i) => `<div class="row"><div class="nm">${esc(n)}${a ? `<small>${esc(a)}${h ? ' · ' + esc(h) : ''}</small>` : ''}</div>${a ? `<button class="ic cp2" data-copy="${i}" aria-label="${esc(n)} 계좌번호 복사">${SVG.copy}${SVG.ok}</button>` : ''}</div>`).join('')}</div>
   </div></section>` : ''}
 
   <section class="end">
@@ -640,7 +645,7 @@ $('#inv').addEventListener('click', e => {
   const t = e.target.closest('[data-a],[data-lb],[data-copy],[data-open-map],[data-open-cover]'); if (!t) return;
   const A = gallery();
   if (t.dataset.lb != null) return lbOpen(A, +t.dataset.lb);
-  if (t.dataset.copy != null) { const r = ACC[+t.dataset.copy]; return r && copy(r[1], '계좌번호를 복사했어요'); }
+  if (t.dataset.copy != null) { const r = ACC[+t.dataset.copy]; if (!r) return; t.classList.add('done'); setTimeout(() => t.classList.remove('done'), 1600); return copy(r[1], '계좌번호를 복사했어요'); }
   if (t.hasAttribute('data-open-map')) return lbOpen([mapPhoto()], 0);
   if (t.hasAttribute('data-open-cover')) return lbOpen(A, Math.max(0, A.indexOf(coverPhoto())));
   const a = t.dataset.a;
@@ -741,7 +746,7 @@ function renderAdmin(){
   const A = album(), mp = mapPhoto(), cv = coverPhoto();
   AW.innerHTML = `
     <div class="ahead"><div class="atl"><small>jsun.site/70th</small><h1>초대장 관리</h1></div><a class="achip" href="/70th/" target="_blank" rel="noopener">초대장 보기</a><button class="achip" data-a="logout">로그아웃</button></div>
-    <nav class="anav">${['방문', '사진', '약도', ...FIELDS.map(f => f[0])].map((t, i) => `<a href="#ac${i}">${t}</a>`).join('')}</nav>
+    <nav class="anav">${[['방문', 0], ['사진', 1], ...(mp ? [['약도', 2]] : []), ...FIELDS.map((f, i) => [f[0], i + 3])].map(([t, i]) => `<a href="#ac${i}">${t}</a>`).join('')}</nav>
     ${dirty ? '<div class="dirty">● 아직 저장하지 않은 내용이 있어요</div>' : ''}
     <div class="acard" id="ac0"><h2>방문 수 <small>초대장을 연 횟수 · 관리자 화면은 안 세요</small></h2><div id="aVisit">${visitHTML()}</div></div>
     <div class="acard" id="ac1">
@@ -754,11 +759,10 @@ function renderAdmin(){
       ${A.length ? `<div class="pgrid">${A.map((p, i) => `<div class="pi"><img src="${thumbURL(p)}" alt="" loading="lazy"><span class="no">${i + 1}</span>${cv && cv.id === p.id ? '<span class="cv">맨 앞</span>' : ''}
         <div class="tl"><button data-p="left" data-id="${p.id}" aria-label="앞으로">◀</button><button data-p="cover" data-id="${p.id}" aria-label="표지 사진으로">★</button><button data-p="crop" data-id="${p.id}" aria-label="자르기">✂</button><button data-p="del" data-id="${p.id}" aria-label="지우기">🗑</button><button data-p="right" data-id="${p.id}" aria-label="뒤로">▶</button></div></div>`).join('')}</div>` : ''}
     </div>
-    <div class="acard" id="ac2">
-      <h2>약도 그림 <small>없으면 주소로 지도가 나와요</small></h2>
-      ${mp ? `<div class="pgrid"><div class="pi"><img src="${thumbURL(mp)}" alt="약도"><div class="tl"><span></span><button data-p="crop" data-id="${mp.id}" aria-label="약도 자르기">✂</button><button data-p="del" data-id="${mp.id}" aria-label="약도 지우기">🗑</button></div></div></div>`
-        : `<label class="up" style="min-height:70px"><input type="file" accept="image/*,.heic,.heif" data-up="map"><b>약도 그림 올리기</b><small>식당에서 받은 약도 사진 · 화면 캡처도 돼요</small></label>`}
-    </div>
+    ${mp ? `<div class="acard" id="ac2">
+      <h2>예전 약도 그림 <small>지금은 구글 지도만 보여요 · 🗑 로 지워 주세요</small></h2>
+      <div class="pgrid"><div class="pi"><img src="${thumbURL(mp)}" alt="약도"><div class="tl"><span></span><button data-p="del" data-id="${mp.id}" aria-label="약도 지우기">🗑</button></div></div></div>
+    </div>` : ''}
     ${FIELDS.map(([h, fs], i) => `<div class="acard" id="ac${i + 3}"><h2>${h}</h2>${fs.every(f => f[2] === 'date' || f[2] === 'time') ? `<div class="two">${fs.map(fld).join('')}</div>` : fs.map(fld).join('')}</div>`).join('')}
     <div class="abtns" style="margin-bottom:20px"><button class="abtn" data-a="close">← 초대장으로 돌아가기</button></div>`;
 }
