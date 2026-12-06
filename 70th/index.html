@@ -18,6 +18,7 @@
 <link rel="apple-touch-icon" href="/70th/apple-touch-icon.png">
 <!-- 미리보기 그림 · 아이콘: 안개꽃과 유칼립투스 사진 (Unsplash 무료 사진 photo-1672760999557-b0f3f43ee97f, Unsplash 라이선스) -->
 <meta property="og:image:alt" content="리넨 위 안개꽃과 유칼립투스 — 칠순 잔치에 초대합니다">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
@@ -257,6 +258,47 @@ details.acc summary{background:#F5ECD3;font-size:15px}
 .mob{display:none}.pc{display:inline}
 @media (hover:none),(max-width:600px){.mob{display:inline}.pc{display:none}}
 
+/* 🛠 관리자 화면 새 옷 (2026-12-06 문쌤 '세련되게'): 밝은 회색 바탕 · 흰 카드 · 위에 붙는 머리와 칸 이동 · 산호색 포인트 */
+#adm{--a-bg:#F3F2EF;--a-card:#fff;--a-ink:#1F1B18;--a-sub:#77716A;--a-line:#E7E3DD;--a-acc:#E2735A;--a-acc-s:#FCEDE8;
+  background:var(--a-bg);color:var(--a-ink);font-family:Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif;letter-spacing:-.01em}
+#adm .aw{max-width:560px;padding:0 16px 130px}
+#adm .ahead{position:sticky;top:0;z-index:3;margin:0 -16px;padding:calc(14px + env(safe-area-inset-top)) 16px 10px;background:rgba(243,242,239,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);gap:6px}
+#adm .atl{flex:1;min-width:0}#adm .atl small{display:block;font-size:11.5px;color:var(--a-sub);letter-spacing:.02em}
+#adm .ahead h1{font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.25}
+#adm .achip{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:99px;background:#fff;border:1px solid var(--a-line);font-size:12.5px;font-weight:600;color:var(--a-ink)}
+#adm .anav{position:sticky;top:calc(70px + env(safe-area-inset-top));z-index:2;display:flex;gap:6px;overflow-x:auto;margin:0 -16px 14px;padding:4px 16px 10px;background:rgba(243,242,239,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);scrollbar-width:none}
+#adm .anav::-webkit-scrollbar{display:none}
+#adm .anav a{flex:none;font-size:13px;font-weight:600;color:var(--a-sub);padding:7px 12px;border-radius:99px;background:#fff;border:1px solid var(--a-line)}
+#adm .anav a:active{background:var(--a-acc-s);color:var(--a-acc)}
+#adm .acard{background:var(--a-card);border:1px solid var(--a-line);border-radius:16px;padding:20px 18px;margin-bottom:12px;box-shadow:0 1px 2px rgba(31,27,24,.04);scroll-margin-top:130px}
+#adm .acard h2{font-size:16px;font-weight:700;letter-spacing:-.02em;margin-bottom:14px;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px}
+#adm .acard h2 small{font-size:12.5px;font-weight:400;color:var(--a-sub);margin:0}
+#adm .vis{gap:8px}#adm .vis div{background:var(--a-bg);border-radius:12px;padding:12px 2px 10px}
+#adm .vis b{font-size:24px;font-weight:700;color:var(--a-ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#adm .vis div:first-child{background:var(--a-acc-s)}#adm .vis div:first-child b{color:var(--a-acc)}
+#adm .vis small{font-size:12px;color:var(--a-sub)}
+#adm .vbars{height:56px;gap:4px;margin-top:14px}#adm .vbars i{background:#D8D3CC;border-radius:4px 4px 1px 1px;opacity:1}#adm .vbars i:last-child{background:var(--a-acc)}
+#adm .vnote{font-size:12px;color:var(--a-sub)}
+#adm .fld span{font-size:13px;font-weight:500;color:var(--a-sub);margin-bottom:6px}
+#adm .fld input,#adm .fld textarea,#adm .accrow input{font-family:inherit;background:#FAFAF8;border:1px solid var(--a-line);border-radius:12px;padding:12px 14px;color:var(--a-ink);transition:border-color .15s,box-shadow .15s,background .15s}
+#adm .fld input:focus,#adm .fld textarea:focus,#adm .accrow input:focus{outline:0;background:#fff;border-color:var(--a-acc);box-shadow:0 0 0 4px rgba(226,115,90,.14)}
+#adm .accrow{background:var(--a-bg);border:0;border-radius:14px;padding:10px}
+#adm .accadd{border:1.5px dashed #D6D0C7;border-radius:12px;padding:12px;font-weight:600;color:var(--a-sub)}
+#adm .accdel{color:#B0584A;font-weight:500}
+#adm .up{border:1.5px dashed #D6D0C7;background:var(--a-bg);color:var(--a-ink);border-radius:14px;min-height:96px}
+#adm .up b{font-weight:600}
+#adm .pgrid{grid-template-columns:repeat(3,1fr);gap:6px}#adm .pi{border-radius:12px}
+#adm .pi .cv{background:var(--a-acc)}
+#adm .abtn{border-radius:12px;border-color:var(--a-line);font-weight:600;font-family:inherit}
+#adm .abtn.main{background:var(--a-ink);border-color:var(--a-ink)}
+#adm .bar{background:var(--a-line)}#adm .bar i{background:var(--a-acc)}
+#adm .dirty{display:inline-block;margin:0 0 12px;padding:6px 12px;border-radius:99px;background:var(--a-acc-s);color:var(--a-acc);font-size:12.5px;font-weight:600}
+#adm .login{padding:80px 20px}#adm .login h1{font-size:24px;font-weight:700}
+.savebar{background:transparent;border:0;padding:10px 16px calc(14px + env(safe-area-inset-bottom));font-family:Pretendard,-apple-system,sans-serif}
+.savebar .abtn{border-radius:99px;min-height:48px;font-weight:700;box-shadow:0 8px 24px rgba(31,27,24,.14);font-family:inherit}
+.savebar .abtn:not(.main){background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.savebar .abtn.main{background:#E2735A;border-color:#E2735A;color:#fff}
+
 /* ✂ 사진 자르기 (진불동과 같은 방식) */
 #crop{position:fixed;inset:0;z-index:70;background:rgba(20,18,16,.96);display:none;flex-direction:column;align-items:center;justify-content:center;padding:12px 10px calc(12px + env(safe-area-inset-bottom));color:#fff;font-weight:400}
 #crop.on{display:flex}
@@ -360,6 +402,7 @@ let D = clone(DEF);
 const album = () => D.photos.filter(p => !p.map);
 const mapPhoto = () => D.photos.find(p => p.map);
 const coverPhoto = () => album().find(p => p.id === D.cover) || album()[0];
+const gallery = () => { const A = album(), c = coverPhoto(); return c ? [c, ...A.filter(p => p !== c)] : A; };   // ★ 사진이 사진첩 맨 앞 큰 칸
 const SVG = {
   tel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
   sms: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
@@ -438,7 +481,7 @@ function drawFlowers(){
   });
 }
 function render(){
-  const w = when(), cv = coverPhoto(), A = album(), mp = mapPhoto();
+  const w = when(), cv = coverPhoto(), A = gallery(), mp = mapPhoto();
   const q = encodeURIComponent(D.addr || D.place || '');
   const contacts = lines(D.contacts).map(l => l.split('|').map(x => x.trim()));
   ACC = lines(D.accounts).map(l => l.split('|').map(x => x.trim()));
@@ -595,7 +638,7 @@ function ics(){
 }
 $('#inv').addEventListener('click', e => {
   const t = e.target.closest('[data-a],[data-lb],[data-copy],[data-open-map],[data-open-cover]'); if (!t) return;
-  const A = album();
+  const A = gallery();
   if (t.dataset.lb != null) return lbOpen(A, +t.dataset.lb);
   if (t.dataset.copy != null) { const r = ACC[+t.dataset.copy]; return r && copy(r[1], '계좌번호를 복사했어요'); }
   if (t.hasAttribute('data-open-map')) return lbOpen([mapPhoto()], 0);
@@ -697,25 +740,26 @@ function renderAdmin(){
   }
   const A = album(), mp = mapPhoto(), cv = coverPhoto();
   AW.innerHTML = `
-    <div class="ahead"><h1>초대장 고치기</h1><button class="abtn" data-a="logout" style="min-height:34px;font-size:12.5px">로그아웃</button></div>
+    <div class="ahead"><div class="atl"><small>jsun.site/70th</small><h1>초대장 관리</h1></div><a class="achip" href="/70th/" target="_blank" rel="noopener">초대장 보기</a><button class="achip" data-a="logout">로그아웃</button></div>
+    <nav class="anav">${['방문', '사진', '약도', ...FIELDS.map(f => f[0])].map((t, i) => `<a href="#ac${i}">${t}</a>`).join('')}</nav>
     ${dirty ? '<div class="dirty">● 아직 저장하지 않은 내용이 있어요</div>' : ''}
-    <div class="acard"><h2>방문 수 <small>초대장을 연 횟수 · 관리자 화면은 안 세요</small></h2><div id="aVisit">${visitHTML()}</div></div>
-    <div class="acard">
-      <h2>가족 사진첩 <small>${A.length}장 · ★ 누르면 표지 사진</small></h2>
+    <div class="acard" id="ac0"><h2>방문 수 <small>초대장을 연 횟수 · 관리자 화면은 안 세요</small></h2><div id="aVisit">${visitHTML()}</div></div>
+    <div class="acard" id="ac1">
+      <h2>가족 사진첩 <small>${A.length}장 · ★ = 사진첩 맨 앞 큰 사진</small></h2>
       <label class="up"><input type="file" accept="image/*,.heic,.heif" multiple data-up="album">
         <b><span class="mob">여기를 누르면 사진 보관함이 열려요</span><span class="pc">눌러서 사진 고르기</span></b>
         <small>여러 장을 한꺼번에 골라도 돼요 · 올린 차례대로 보여요 · ✂ 로 자를 수 있어요</small></label>
       <div class="bar" id="aBar"><i></i></div>
       <div class="amsg${msg.err ? ' err' : ''}" id="aMsg">${esc(msg.t)}</div>
-      ${A.length ? `<div class="pgrid">${A.map((p, i) => `<div class="pi"><img src="${thumbURL(p)}" alt="" loading="lazy"><span class="no">${i + 1}</span>${cv && cv.id === p.id ? '<span class="cv">표지</span>' : ''}
+      ${A.length ? `<div class="pgrid">${A.map((p, i) => `<div class="pi"><img src="${thumbURL(p)}" alt="" loading="lazy"><span class="no">${i + 1}</span>${cv && cv.id === p.id ? '<span class="cv">맨 앞</span>' : ''}
         <div class="tl"><button data-p="left" data-id="${p.id}" aria-label="앞으로">◀</button><button data-p="cover" data-id="${p.id}" aria-label="표지 사진으로">★</button><button data-p="crop" data-id="${p.id}" aria-label="자르기">✂</button><button data-p="del" data-id="${p.id}" aria-label="지우기">🗑</button><button data-p="right" data-id="${p.id}" aria-label="뒤로">▶</button></div></div>`).join('')}</div>` : ''}
     </div>
-    <div class="acard">
+    <div class="acard" id="ac2">
       <h2>약도 그림 <small>없으면 주소로 지도가 나와요</small></h2>
       ${mp ? `<div class="pgrid"><div class="pi"><img src="${thumbURL(mp)}" alt="약도"><div class="tl"><span></span><button data-p="crop" data-id="${mp.id}" aria-label="약도 자르기">✂</button><button data-p="del" data-id="${mp.id}" aria-label="약도 지우기">🗑</button></div></div></div>`
         : `<label class="up" style="min-height:70px"><input type="file" accept="image/*,.heic,.heif" data-up="map"><b>약도 그림 올리기</b><small>식당에서 받은 약도 사진 · 화면 캡처도 돼요</small></label>`}
     </div>
-    ${FIELDS.map(([h, fs]) => `<div class="acard"><h2>${h}</h2>${fs.every(f => f[2] === 'date' || f[2] === 'time') ? `<div class="two">${fs.map(fld).join('')}</div>` : fs.map(fld).join('')}</div>`).join('')}
+    ${FIELDS.map(([h, fs], i) => `<div class="acard" id="ac${i + 3}"><h2>${h}</h2>${fs.every(f => f[2] === 'date' || f[2] === 'time') ? `<div class="two">${fs.map(fld).join('')}</div>` : fs.map(fld).join('')}</div>`).join('')}
     <div class="abtns" style="margin-bottom:20px"><button class="abtn" data-a="close">← 초대장으로 돌아가기</button></div>`;
 }
 /* 📊 방문 수 (2026-12-04): 초대장 첫 화면의 moontr.site/visit.js?app=70th 가 센 숫자를 읽어요 (moon-d528d site_counts, 누구나 읽기 가능한 숫자만)
@@ -974,7 +1018,7 @@ $('#adm').addEventListener('click', e => {
 });
 $('#adm').addEventListener('input', e => {
   if (!e.target.matches('[data-k]') || dirty) return;
-  dirty = true; const h = $('.ahead'); if (h && !$('.dirty')) h.insertAdjacentHTML('afterend', '<div class="dirty">● 아직 저장하지 않은 내용이 있어요</div>');
+  dirty = true; const h = $('.anav') || $('.ahead'); if (h && !$('.dirty')) h.insertAdjacentHTML('afterend', '<div class="dirty">● 아직 저장하지 않은 내용이 있어요</div>');
 });
 document.addEventListener('click', async e => {
   const lock = e.target.closest('.foot .lock');
